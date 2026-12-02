@@ -1,0 +1,20 @@
+name: ultra_edits
+description: Ultra Edits - Edit Without Limits
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  image_picker: ^1.1.0
+  video_player: ^2.8.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

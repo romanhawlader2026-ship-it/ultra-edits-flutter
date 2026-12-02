@@ -1,0 +1,27 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Create platform runners
+        run: |
+          for f in pubspec.yaml lib/main.dart test/widget_test.dart; do cp "$f" "$f.bak"; done
+          flutter create --project-name ultra_edits --org com.example .
+          for f in pubspec.yaml lib/main.dart test/widget_test.dart; do mv "$f.bak" "$f"; done
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ultra-edits-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
